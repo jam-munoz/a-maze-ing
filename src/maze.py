@@ -1,5 +1,6 @@
 from src.directions import Direction, DIRECTIONS
 
+
 class Maze():
     def __init__(self, width: int, height: int):
         if width <= 0 or height <= 0:
@@ -10,6 +11,9 @@ class Maze():
 
     def __getitem__(self, item):
         return self.grid[item]
+
+    def __iter__(self):
+        return iter(self.grid)
 
     def open_wall(self, x: int, y: int, direction: Direction | int) -> None:
         if not (0 <= x < self.width and 0 <= y < self.height):
