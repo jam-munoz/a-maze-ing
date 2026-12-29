@@ -2,10 +2,10 @@ from enum import IntEnum
 
 
 class Direction(IntEnum):
-    NORTH = 0x1
-    EAST = 0x2
-    SOUTH = 0x4
-    WEST = 0x8
+    NORTH = 0b0001
+    EAST = 0b0010
+    SOUTH = 0b0100
+    WEST = 0b1000
 
 
 DIRECTIONS = {

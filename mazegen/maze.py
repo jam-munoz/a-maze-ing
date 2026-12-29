@@ -1,7 +1,7 @@
-from src.directions import Direction, DIRECTIONS
+from collections.abc import Iterator
+from mazegen.directions import Direction, DIRECTIONS
 
-
-class Maze():
+class Maze:
     def __init__(self, width: int, height: int):
         if width <= 0 or height <= 0:
             raise ValueError("Maze dimensions must be positive")
@@ -9,15 +9,26 @@ class Maze():
         self.height = height
         self.grid = [[0xF] * self.width for _ in range(self.height)]
 
-    def __getitem__(self, item):
+    def __getitem__(self, item: int) -> list[int]:
         return self.grid[item]
 
-    def __iter__(self):
+    def __iter__(self) -> Iterator[list[int]]:
         return iter(self.grid)
 
     def open_wall(self, x: int, y: int, direction: Direction | int) -> None:
+        """Open a wall between (x, y) and its neighbor in the given direction.
+
+        Args:
+            x: Column index of the cell.
+            y: Row index of the cell.
+            direction: Direction to open, as a Direction member or its int value.
+
+        Raises:
+            ValueError: If (x, y) is out of bounds, the direction is not valid,
+                or the neighbor cell falls outside the maze.
+        """
         if not (0 <= x < self.width and 0 <= y < self.height):
-            raise IndexError("Cell coordinates out of bounds")
+            raise ValueError("Cell coordinates out of bounds")
 
         try:
             direction = Direction(direction)
